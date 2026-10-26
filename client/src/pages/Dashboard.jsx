@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, todayWIB } from '../api';
 import { Alert, Shell, btnGhost, inputCls } from '../components/ui';
 
-const PER_PAGE = 5;
+const PER_PAGE = 10;
 
 // Data lama (sebelum ada kolom WhatsApp) tidak punya nomor
 const Wa = ({ n }) =>

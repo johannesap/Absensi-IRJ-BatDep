@@ -95,7 +95,7 @@ Akun admin pertama dibuat otomatis dari environment variable saat aplikasi perta
 - Pencarian berdasarkan nama atau NPM.
 - Filter tanggal, dengan hari ini sebagai bawaan. Tombol "Semua tanggal" menampilkan seluruh data.
 - Diperbarui otomatis setiap 15 detik, hanya saat yang dipilih adalah tanggal hari ini.
-- Data ditampilkan 5 per halaman, dengan tombol Sebelumnya dan Berikutnya.
+- Data ditampilkan 10 per halaman, dengan tombol Sebelumnya dan Berikutnya.
 - Kolom yang tampil: No, Nama, NPM, Kelas, WhatsApp (tautan ke chat), Instagram (tautan ke profil), Ulang Tahun, Kakak Komsel, Asal Gereja, Tahu Dari, Tanggal dan jam, serta Dukungan Doa.
 - Di HP, data tampil sebagai kartu per peserta. Di layar lebar, data tampil sebagai tabel.
 - Data bisa dihapus setelah konfirmasi. Setelah dihapus, NPM tersebut bisa presensi lagi di hari yang sama.
