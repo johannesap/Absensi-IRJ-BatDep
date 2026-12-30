@@ -10,14 +10,16 @@ export const btnPrimary =
 
 export const btnGhost = 'rounded-lg px-3 py-1.5 text-sm text-stone-700 ring-1 ring-stone-300 transition-colors hover:bg-stone-100';
 
-export function Field({ label, error, id, type, ...props }) {
+// Dengan options, kolomnya menjadi dropdown
+export function Field({ label, error, id, type, options, ...props }) {
   const [show, setShow] = useState(false);
   const isPassword = type === 'password';
+  const Control = options ? 'select' : 'input';
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-stone-700">{label}</label>
       <div className="relative">
-        <input
+        <Control
           id={id}
           type={isPassword && show ? 'text' : type}
           className={`${inputCls} ${isPassword ? 'pr-12' : ''} ${error ? 'border-red-500' : 'border-stone-300'}`}
@@ -34,7 +36,9 @@ export function Field({ label, error, id, type, ...props }) {
           }}
           onInput={(e) => e.target.setCustomValidity('')}
           {...props}
-        />
+        >
+          {options && [<option key="" value="">Pilih {label}</option>, ...options.map((o) => <option key={o}>{o}</option>)]}
+        </Control>
         {isPassword && (
           <button
             type="button"
@@ -97,7 +101,7 @@ export function Shell({ title, children }) {
           </nav>
         </div>
       </header>
-      {/* 7xl: tabel kehadiran punya 13 kolom; pb-24 agar tombol musik melayang tidak menutupi bagian bawah */}
+      {/* 7xl: tabel kehadiran punya 14 kolom; pb-24 agar tombol musik melayang tidak menutupi bagian bawah */}
       <main className="mx-auto max-w-7xl px-4 pt-6 pb-24">{children}</main>
     </div>
   );

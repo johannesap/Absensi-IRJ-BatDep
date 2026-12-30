@@ -6,14 +6,14 @@ const DAY = 24 * 60 * 60 * 1000;
 export const startOfDayWIB = (ymd) => new Date(`${ymd}T00:00:00+07:00`);
 
 export const create = async (req, res) => {
-  const { nama, npm, kelas, kakakKomsel, whatsapp, instagram, asalGereja, sumberInfo, ulangTahun } = req.body ?? {};
+  const { nama, npm, kelas, lokasiArea, kakakKomsel, whatsapp, instagram, asalGereja, sumberInfo, ulangTahun } = req.body ?? {};
   // Batas 13 digit berlaku untuk nomor seperti yang diketik, sebelum dinormalisasi ke 62… oleh model
   if (whatsapp && !/^\d{1,13}$/.test(String(whatsapp))) {
     return res.status(400).json({ message: 'Nomor WhatsApp hanya boleh angka, maksimal 13 digit' });
   }
   // Tanggal selalu diisi server, bukan dari client. NPM yang sudah hadir hari ini ditolak index unik (npm, hari) → 409 di app.js
   const doc = await Attendance.create({
-    nama, npm, kelas, kakakKomsel, whatsapp, asalGereja, sumberInfo,
+    nama, npm, kelas, lokasiArea, kakakKomsel, whatsapp, asalGereja, sumberInfo,
     instagram: instagram || undefined, ulangTahun: ulangTahun || undefined,
   });
   res.status(201).json(doc);

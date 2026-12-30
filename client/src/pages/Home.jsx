@@ -7,6 +7,7 @@ const FIELDS = [
   { name: 'nama', label: 'Nama Lengkap', placeholder: 'cth. Yohanes Saputra', autoComplete: 'name', maxLength: 100 },
   { name: 'npm', label: 'NPM', placeholder: '8 digit angka', inputMode: 'numeric' },
   { name: 'kelas', label: 'Kelas', placeholder: 'cth. 3IA01', maxLength: 5 },
+  { name: 'lokasiArea', label: 'Lokasi Area', options: ['Depok', 'Kalimalang', 'Karawaci', 'Cengkareng', 'Salemba'] }, // sama dengan enum di models/Attendance.js
   { name: 'kakakKomsel', label: 'Kakak Komsel', placeholder: 'Nama kakak komsel', maxLength: 100 },
   { name: 'whatsapp', label: 'Nomor WhatsApp', placeholder: 'cth. 081234567890', type: 'tel', inputMode: 'numeric', autoComplete: 'tel' },
   {
@@ -22,7 +23,7 @@ const FIELDS = [
 // Kolom angka saja: selain angka dibuang saat diketik/ditempel, lalu dipotong ke panjang maksimal.
 // (Bukan maxLength: maxLength memotong teks tempelan seperti "0812 3456 7890" sebelum spasinya dibuang.)
 const DIGITS = { npm: 8, whatsapp: 13 };
-const EMPTY = { nama: '', npm: '', kelas: '', kakakKomsel: '', whatsapp: '', instagram: '', asalGereja: '', sumberInfo: '', lahirHari: '', lahirBulan: '' };
+const EMPTY = { nama: '', npm: '', kelas: '', lokasiArea: '', kakakKomsel: '', whatsapp: '', instagram: '', asalGereja: '', sumberInfo: '', lahirHari: '', lahirBulan: '' };
 // Isian terakhir disimpan di perangkat ini supaya presensi berikutnya tinggal dicek lalu dikirim (dukungan doa tidak ikut)
 const KEY = 'isianTerakhir';
 function remembered() {
@@ -45,12 +46,18 @@ function Welcome() {
   return (
     <div onClick={() => setLeaving(true)} className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-brown-800 px-6 text-center text-white ${leaving ? 'welcome-leave' : ''}`}>
       <Cross className="cross-draw h-14 w-10 text-gold-400" />
+      <div className="word mt-6 rounded-full bg-white/10 px-6 py-2.5 ring-1 ring-gold-400" style={{ '--i': 0 }}>
+        <div className="flex items-center gap-5">
+          <img src="/logo-gunadarma.webp" alt="Logo Universitas Gunadarma" className="size-16 object-contain" />
+          <img src="/logo-pd.webp" alt="Logo Persekutuan Doa Universitas Gunadarma" className="size-16 object-contain" />
+        </div>
+      </div>
       <p className="mt-6 text-lg text-gold-100 sm:text-xl">
         {['Selamat', 'Datang', 'di'].map((w, i) => <span key={w} className="word" style={{ '--i': i }}>{w}&nbsp;</span>)}
       </p>
       <h2 className="word mt-2 text-3xl font-semibold tracking-tight sm:text-5xl" style={{ '--i': 3 }}>Ibadah Raya Jumat</h2>
       <span className="welcome-line mt-5 block h-0.5 w-24 bg-gold-400" />
-      <p className="word mt-4 text-sm font-medium uppercase tracking-[0.3em] text-gold-400 sm:text-base" style={{ '--i': 5 }}>Area Depok</p>
+      <p className="word mt-4 text-sm font-medium uppercase tracking-[0.3em] text-gold-400 sm:text-base" style={{ '--i': 5 }}>Persekutuan Doa<br />Universitas Gunadarma</p>
       <button
         type="button"
         autoFocus

@@ -114,6 +114,7 @@ export default function Dashboard() {
               <button onClick={() => remove(r)} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-red-600 ring-1 ring-red-200 hover:bg-red-50">Hapus</button>
             </div>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 text-sm">
+              <dt className="text-stone-500">Lokasi Area</dt><dd>{r.lokasiArea || '–'}</dd>
               <dt className="text-stone-500">WhatsApp</dt><dd><Wa n={r.whatsapp} /></dd>
               <dt className="text-stone-500">Instagram</dt><dd className="break-all"><Ig u={r.instagram} /></dd>
               <dt className="text-stone-500">Ulang Tahun</dt><dd>{ultah(r.ulangTahun)}</dd>
@@ -132,7 +133,7 @@ export default function Dashboard() {
         <table className="w-full text-left text-sm">
           <thead className="bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
             <tr>
-              {['No', 'Nama', 'NPM', 'Kelas', 'WhatsApp', 'Instagram', 'Ulang Tahun', 'Kakak Komsel', 'Asal Gereja', 'Tahu Dari', 'Tanggal', 'Dukungan Doa', ''].map((h, i) => <th key={i} className="px-4 py-3 font-medium">{h}</th>)}
+              {['No', 'Nama', 'NPM', 'Kelas', 'Lokasi Area', 'WhatsApp', 'Instagram', 'Ulang Tahun', 'Kakak Komsel', 'Asal Gereja', 'Tahu Dari', 'Tanggal', 'Dukungan Doa', ''].map((h, i) => <th key={i} className="px-4 py-3 font-medium">{h}</th>)}
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
@@ -142,6 +143,7 @@ export default function Dashboard() {
                 <td className="px-4 py-3 font-medium text-stone-900">{r.nama}</td>
                 <td className="px-4 py-3 tabular-nums">{r.npm}</td>
                 <td className="px-4 py-3">{r.kelas}</td>
+                <td className="px-4 py-3">{r.lokasiArea || '–'}</td>
                 <td className="px-4 py-3 whitespace-nowrap"><Wa n={r.whatsapp} /></td>
                 <td className="px-4 py-3 whitespace-nowrap"><Ig u={r.instagram} /></td>
                 <td className="px-4 py-3 whitespace-nowrap">{ultah(r.ulangTahun)}</td>
@@ -156,7 +158,7 @@ export default function Dashboard() {
               </tr>
             ))}
             {!loading && !rows.length && (
-              <tr><td colSpan={13} className="px-4 py-10 text-center text-stone-500">Belum ada data kehadiran.</td></tr>
+              <tr><td colSpan={14} className="px-4 py-10 text-center text-stone-500">Belum ada data kehadiran.</td></tr>
             )}
           </tbody>
         </table>

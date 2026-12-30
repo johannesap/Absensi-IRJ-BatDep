@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import Attendance from '../models/Attendance.js';
 import { startOfDayWIB } from '../controllers/attendanceController.js';
 
-const valid = { nama: 'Yohanes', npm: '12345678', kelas: '3ia01', kakakKomsel: 'Maria', whatsapp: '081234567890', asalGereja: 'GBI', sumberInfo: 'teman' };
+const valid = { nama: 'Yohanes', npm: '12345678', kelas: '3ia01', lokasiArea: 'Depok', kakakKomsel: 'Maria', whatsapp: '081234567890', asalGereja: 'GBI', sumberInfo: 'teman' };
 const invalidFields = (extra) => new Attendance({ ...valid, ...extra }).validate().then(() => [], (err) => Object.keys(err.errors));
 
 test('data lengkap lolos dan dinormalisasi', async () => {
@@ -18,6 +18,8 @@ test('data lengkap lolos dan dinormalisasi', async () => {
 
 test('input salah ditolak', async () => {
   assert.deepEqual(await invalidFields({ npm: '1234567' }), ['npm']);
+  assert.deepEqual(await invalidFields({ lokasiArea: '' }), ['lokasiArea']);
+  assert.deepEqual(await invalidFields({ lokasiArea: 'Bandung' }), ['lokasiArea']);
   assert.deepEqual(await invalidFields({ whatsapp: '81234567890' }), ['whatsapp']);
   assert.deepEqual(await invalidFields({ instagram: 'yo hanes' }), ['instagram']);
   assert.deepEqual(await invalidFields({ ulangTahun: '04-31' }), ['ulangTahun']);

@@ -52,6 +52,7 @@ Akun admin pertama dibuat otomatis dari environment variable saat aplikasi perta
 | Nama Lengkap | Ya | Maksimal 100 karakter |
 | NPM | Ya | Tepat 8 digit angka |
 | Kelas | Ya | Maksimal 5 karakter, disimpan dalam huruf besar (cth. `3IA01`) |
+| Lokasi Area | Ya | Dropdown: Depok, Kalimalang, Karawaci, Cengkareng, atau Salemba |
 | Kakak Komsel | Ya | Maksimal 100 karakter |
 | Nomor WhatsApp | Ya | Hanya angka, maksimal 13 digit. Awalan `0` disimpan sebagai `62` (cth. `0812…` menjadi `62812…`) |
 | ID Instagram | Tidak | Boleh diawali `@`; hanya huruf, angka, titik, dan garis bawah, maksimal 30 karakter. Disimpan tanpa `@` dan dalam huruf kecil |
@@ -96,7 +97,7 @@ Akun admin pertama dibuat otomatis dari environment variable saat aplikasi perta
 - Filter tanggal, dengan hari ini sebagai bawaan. Tombol "Semua tanggal" menampilkan seluruh data.
 - Diperbarui otomatis setiap 15 detik, hanya saat yang dipilih adalah tanggal hari ini.
 - Data ditampilkan 10 per halaman, dengan tombol Sebelumnya dan Berikutnya.
-- Kolom yang tampil: No, Nama, NPM, Kelas, WhatsApp (tautan ke chat), Instagram (tautan ke profil), Ulang Tahun, Kakak Komsel, Asal Gereja, Tahu Dari, Tanggal dan jam, serta Dukungan Doa.
+- Kolom yang tampil: No, Nama, NPM, Kelas, Lokasi Area, WhatsApp (tautan ke chat), Instagram (tautan ke profil), Ulang Tahun, Kakak Komsel, Asal Gereja, Tahu Dari, Tanggal dan jam, serta Dukungan Doa.
 - Di HP, data tampil sebagai kartu per peserta. Di layar lebar, data tampil sebagai tabel.
 - Data bisa dihapus setelah konfirmasi. Setelah dihapus, NPM tersebut bisa presensi lagi di hari yang sama.
 
@@ -127,7 +128,7 @@ Akun admin pertama dibuat otomatis dari environment variable saat aplikasi perta
 
 ## 7. Data yang disimpan
 
-**Presensi:** nama, NPM, kelas, kakak komsel, WhatsApp, Instagram, asal gereja, sumber info, ulang tahun (MM-DD), dukungan doa, waktu kehadiran, dan hari kehadiran (WIB).
+**Presensi:** nama, NPM, kelas, lokasi area, kakak komsel, WhatsApp, Instagram, asal gereja, sumber info, ulang tahun (MM-DD), dukungan doa, waktu kehadiran, dan hari kehadiran (WIB).
 
 **Akun:** username, nama, role (`admin` atau `penggembalaan`), hash password, dan waktu dibuat atau diubah.
 
